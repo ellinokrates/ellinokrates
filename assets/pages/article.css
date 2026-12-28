@@ -1,0 +1,323 @@
+/* ==========================================================================
+   lakip.eu — Shared Stylesheet for New Pages in ideologia/, arthrografia/, istoria/
+   Matches the exact lakip.eu black / light-stone / antique-gold (#c0a375) theme.
+   ========================================================================== */
+
+:root {
+  --lk-gold: #c0a375;
+  --lk-gold-dark: #a07e49;
+  --lk-gold-soft: #f6f1e8;
+  --lk-black: #111111;
+  --lk-ink: #232323;
+  --lk-muted: #666666;
+  --lk-bg: #f2f2f2;
+  --lk-surface: #ffffff;
+  --lk-border: #e2ddd4;
+}
+
+.article-hero {
+  position: relative;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #161616;
+  background-size: cover;
+  background-position: center;
+  padding: 130px 20px 64px;
+  color: #ffffff;
+}
+
+.article-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+.article-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.article-section-pill {
+  display: inline-block;
+  background: rgba(17, 17, 17, 0.75);
+  border: 1px solid var(--lk-gold);
+  color: var(--lk-gold);
+  font-family: 'Montserrat', 'Open Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: 50px;
+  margin-bottom: 16px;
+}
+
+.article-hero-title {
+  font-family: 'Montserrat', 'Open Sans', sans-serif;
+  font-size: clamp(24px, 4vw, 40px);
+  font-weight: 700;
+  line-height: 1.28;
+  margin: 0 0 12px;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.article-hero-sub {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #ece7de;
+  margin: 0 auto;
+  max-width: 740px;
+}
+
+.article-main {
+  background: var(--lk-bg);
+  padding: 34px 16px 64px;
+  color: var(--lk-ink);
+  font-family: 'Roboto', 'Raleway', -apple-system, sans-serif;
+}
+
+.article-container {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.article-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.article-meta-line {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 14px;
+  color: var(--lk-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.article-copy-btn {
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: 1px solid #d4cfc6;
+  background: #ffffff;
+  color: var(--lk-ink);
+  font-family: 'Montserrat', 'Open Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.article-copy-btn:hover {
+  border-color: var(--lk-gold);
+  background: var(--lk-gold-soft);
+}
+
+.article-paper {
+  background: var(--lk-surface);
+  border: 1px solid var(--lk-border);
+  border-radius: 8px;
+  padding: 36px 40px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 767px) {
+  .article-paper {
+    padding: 22px 18px;
+  }
+}
+
+.article-block {
+  margin-bottom: 28px;
+}
+
+.article-block:last-child {
+  margin-bottom: 0;
+}
+
+.article-block-heading {
+  font-family: 'Montserrat', 'Open Sans', sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--lk-black);
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--lk-gold);
+}
+
+.article-prose {
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: #262626;
+}
+
+.article-prose p {
+  margin: 0 0 16px;
+  text-align: justify;
+}
+
+.article-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.article-prose blockquote {
+  margin: 18px 0;
+  padding: 14px 20px;
+  border-left: 4px solid var(--lk-gold);
+  background: var(--lk-gold-soft);
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  color: #2f2a22;
+}
+
+.article-prose ul,
+.article-prose ol {
+  margin: 0 0 16px;
+  padding-left: 24px;
+}
+
+.article-prose li {
+  margin-bottom: 6px;
+}
+
+.article-prose a {
+  color: var(--lk-gold-dark);
+  text-decoration: underline;
+}
+
+/* Side-by-side Image + Text block */
+.article-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.article-split.image-right {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.article-split.image-right .article-split-media {
+  order: 2;
+}
+
+@media (max-width: 767px) {
+  .article-split,
+  .article-split.image-right {
+    grid-template-columns: 1fr;
+  }
+  .article-split.image-right .article-split-media {
+    order: 0;
+  }
+}
+
+.article-split-media img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--lk-border);
+  display: block;
+}
+
+.article-caption {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 13px;
+  color: var(--lk-muted);
+  margin-top: 6px;
+  text-align: center;
+}
+
+/* Gallery Grid */
+.article-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.article-gallery a {
+  display: block;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--lk-border);
+  background: #141414;
+  aspect-ratio: 4 / 3;
+}
+
+.article-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.article-gallery a:hover img {
+  transform: scale(1.04);
+}
+
+/* Video Block */
+.article-video-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #242424;
+}
+
+.article-video-wrap video,
+.article-video-wrap iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+}
+
+/* PDF / Document Card */
+.article-pdf-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--lk-gold-soft);
+  border: 1px solid var(--lk-gold);
+  border-left: 4px solid var(--lk-gold-dark);
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+
+.article-pdf-title {
+  font-family: 'Montserrat', 'Open Sans', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--lk-black);
+}
+
+.article-pdf-btn {
+  display: inline-block;
+  background: var(--lk-black);
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-family: 'Montserrat', 'Open Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 50px;
+  transition: background 0.16s ease;
+}
+
+.article-pdf-btn:hover {
+  background: var(--lk-gold-dark);
+}

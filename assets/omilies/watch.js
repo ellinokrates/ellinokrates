@@ -168,7 +168,7 @@
       return;
     }
 
-    fetch(DATA_URL)
+    fetch(DATA_URL, { cache: "no-cache" })
       .then(function (r) { return r.json(); })
       .then(onLoaded)
       .catch(function () {

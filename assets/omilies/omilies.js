@@ -491,7 +491,7 @@
       return;
     }
 
-    fetch(DATA_URL)
+    fetch(DATA_URL, { cache: "no-cache" })
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
