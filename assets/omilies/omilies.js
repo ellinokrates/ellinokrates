@@ -252,9 +252,8 @@
   }
 
   function renderFilterPills() {
-    var row = document.getElementById("omilies-filters");
-    if (!row) return;
-    row.innerHTML = "";
+    var sel = document.getElementById("omilies-year-select");
+    if (!sel) return;
 
     // Collect only years that actually exist in visible talks
     var yearCounts = {};
@@ -268,28 +267,21 @@
       .map(function (y) { return parseInt(y, 10); })
       .sort(function (a, b) { return b - a; });
 
-    function makePill(label, isActive, extraClass, onClick) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "omilies-pill" + (extraClass ? " " + extraClass : "") + (isActive ? " active" : "");
-      btn.textContent = label;
-      btn.addEventListener("click", onClick);
-      return btn;
-    }
-
-    row.appendChild(makePill("Όλες (" + allTalks.length + ")", state.year === "all", "", function () {
-      state.year = "all";
-      state.shown = BATCH_SIZE;
-      updateAll();
-    }));
+    sel.innerHTML = "";
+    var allOpt = document.createElement("option");
+    allOpt.value = "all";
+    allOpt.textContent = "Όλα τα έτη (" + allTalks.length + ")";
+    sel.appendChild(allOpt);
 
     years.forEach(function (y) {
-      row.appendChild(makePill(String(y), state.year === String(y), "", function () {
-        state.year = String(y);
-        state.shown = BATCH_SIZE;
-        updateAll();
-      }));
+      var opt = document.createElement("option");
+      opt.value = String(y);
+      opt.textContent = y + " (" + yearCounts[y] + ")";
+      sel.appendChild(opt);
     });
+
+    sel.value = state.year;
+    sel.classList.toggle("is-active", state.year !== "all");
   }
 
   function getFilteredTalks() {
@@ -366,6 +358,17 @@
   function init() {
     var searchInput = document.getElementById("omilies-search");
     var clearBtn = document.getElementById("omilies-search-clear");
+    var yearSelect = document.getElementById("omilies-year-select");
+
+    if (yearSelect) {
+      yearSelect.addEventListener("change", function () {
+        state.year = yearSelect.value || "all";
+        state.shown = BATCH_SIZE;
+        yearSelect.classList.toggle("is-active", state.year !== "all");
+        renderShelves();
+        renderMainGrid();
+      });
+    }
 
     if (searchInput) {
       searchInput.addEventListener("input", function () {

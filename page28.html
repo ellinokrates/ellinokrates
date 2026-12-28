@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="assets/socicon/css/styles.css">
   <link rel="stylesheet" href="assets/theme/css/style.css">
   <link rel="stylesheet" href="assets/mobirise/css/mbr-additional.css?v=qrtTM4" type="text/css">
-  <link rel="stylesheet" href="assets/omilies/omilies.css?v=1" type="text/css">
+  <link rel="stylesheet" href="assets/omilies/omilies.css?v=2" type="text/css">
   <style>
     .dropdown-menu { max-height: 240px; overflow-y: auto; }
   </style>
@@ -184,10 +184,14 @@
   <div class="omilies-container">
     <div class="omilies-controls">
       <div class="omilies-search-row">
-        <input id="omilies-search" class="omilies-search-input" type="search" autocomplete="off" placeholder="Αναζήτηση σε τίτλο, ομιλητή, περιγραφή ή έτος...">
-        <button id="omilies-search-clear" class="omilies-search-clear" type="button" aria-label="Καθαρισμός">&times;</button>
+        <div class="omilies-search-wrap">
+          <input id="omilies-search" class="omilies-search-input" type="search" autocomplete="off" placeholder="Αναζήτηση σε τίτλο, ομιλητή, περιγραφή ή έτος...">
+          <button id="omilies-search-clear" class="omilies-search-clear" type="button" aria-label="Καθαρισμός">&times;</button>
+        </div>
+        <select id="omilies-year-select" class="omilies-year-select" aria-label="Φίλτρο έτους">
+          <option value="all">Όλα τα έτη</option>
+        </select>
       </div>
-      <div id="omilies-filters" class="omilies-filters-row"></div>
       <div id="omilies-status" class="omilies-status-line"></div>
     </div>
 
@@ -304,7 +308,7 @@
 <script src="assets/theme/js/script.js"></script>
 <script src="assets/formoid/formoid.min.js"></script>
 <script src="data/omilies-data.js?v=1"></script>
-<script src="assets/omilies/omilies.js?v=1"></script>
+<script src="assets/omilies/omilies.js?v=2"></script>
 <input name="cookieData" type="hidden" data-cookie-cookiesAlertType='false' data-cookie-customDialogSelector='null' data-cookie-colorText='#424a4d' data-cookie-colorBg='rgb(234, 239, 241)' data-cookie-opacityOverlay='80' data-cookie-bgOpacity='undefined' data-cookie-textButton='Agree' data-cookie-rejectText='REJECT' data-cookie-colorButton='' data-cookie-rejectColor='' data-cookie-colorLink='#424a4d' data-cookie-underlineLink='true' data-cookie-text="We use cookies to give you the best experience. Read our <a href='privacy.html'>cookie policy</a>.">
 <input name="animation" type="hidden">
 </body>
