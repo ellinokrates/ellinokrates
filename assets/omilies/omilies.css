@@ -214,12 +214,126 @@
 
 .omilies-shelf-header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px 14px;
   margin-bottom: 14px;
   padding-bottom: 8px;
   border-bottom: 2px solid var(--lk-border);
+}
+
+.omilies-shelf-heading-group {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.omilies-shelf-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.omilies-shelf-all-btn {
+  background: var(--lk-surface);
+  color: var(--lk-ink);
+  border: 1px solid #d4cfc6;
+  border-radius: 50px;
+  font-family: 'Montserrat', 'Open Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 13px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.omilies-shelf-all-btn:hover {
+  border-color: var(--lk-gold);
+  background: var(--lk-gold-soft);
+  color: var(--lk-black);
+}
+
+.omilies-carousel-nav {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.omilies-carousel-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #d4cfc6;
+  background: var(--lk-surface);
+  color: var(--lk-black);
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.omilies-carousel-btn:hover:not(:disabled) {
+  background: var(--lk-gold);
+  border-color: var(--lk-gold);
+  color: #ffffff;
+}
+
+.omilies-carousel-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.omilies-carousel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 2px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lk-gold) transparent;
+}
+
+.omilies-carousel::-webkit-scrollbar {
+  height: 6px;
+}
+
+.omilies-carousel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.omilies-carousel::-webkit-scrollbar-thumb {
+  background: rgba(192, 163, 117, 0.55);
+  border-radius: 10px;
+}
+
+.omilies-carousel .omilia-card {
+  flex: 0 0 calc((100% - 48px) / 4);
+  scroll-snap-align: start;
+}
+
+@media (max-width: 1100px) {
+  .omilies-carousel .omilia-card {
+    flex: 0 0 calc((100% - 32px) / 3);
+  }
+}
+
+@media (max-width: 767px) {
+  .omilies-carousel {
+    gap: 12px;
+    padding-bottom: 10px;
+  }
+  .omilies-carousel .omilia-card {
+    flex: 0 0 78%;
+  }
+  .omilies-carousel-nav {
+    display: none;
+  }
 }
 
 .omilies-shelf-title {

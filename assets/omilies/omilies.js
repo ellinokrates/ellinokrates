@@ -177,7 +177,7 @@
     matches.sort(function (a, b) {
       return a.diff - b.diff || (b.talk.year || 0) - (a.talk.year || 0);
     });
-    return matches.slice(0, 4).map(function (x) { return x.talk; });
+    return matches.slice(0, 12).map(function (x) { return x.talk; });
   }
 
   function renderShelves() {
@@ -196,58 +196,116 @@
       return t.status === "available" && !!t.video_url;
     });
 
-    // 1. Newest available talks
-    var newest = available.slice(0, 4);
-    if (newest.length) {
-      container.appendChild(makeShelf(
-        "Νεότερες Ομιλίες",
-        "Οι πιο πρόσφατες διαθέσιμες ομιλίες",
-        newest,
-        {}
-      ));
-    }
-
-    // 2. All-Time Classics (featured: true)
+    // 1. All-Time Classics (featured: true) — sleek 1-row horizontal carousel
     var classics = available.filter(function (t) { return !!t.featured; });
     if (classics.length) {
-      container.appendChild(makeShelf(
+      container.appendChild(makeCarouselShelf(
         "Διαχρονικές Ομιλίες",
-        "Επιλεγμένες κλασικές ομιλίες",
+        "Επιλεγμένες κλασικές ομιλίες (" + classics.length + ")",
         classics,
-        { featured: true, badge: "Διαχρονική" }
+        { featured: true, badge: "Διαχρονική" },
+        {
+          allLabel: "Προβολή όλων (" + classics.length + ")",
+          onAllClick: function () {
+            state.year = "featured";
+            state.shown = BATCH_SIZE;
+            updateAll();
+            var gridHead = document.getElementById("omilies-all-heading");
+            if (gridHead && gridHead.scrollIntoView) {
+              gridHead.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+        }
       ));
     }
 
-    // 3. On This Day (same calendar date +/- 7 days in previous years)
+    // 2. On This Day (same calendar date +/- 7 days in previous years) — 1-row carousel
     var otd = getOnThisDayTalks(available);
     if (otd.length) {
-      container.appendChild(makeShelf(
+      container.appendChild(makeCarouselShelf(
         "Σαν Σήμερα",
         "Ομιλίες από την ίδια περίοδο προηγούμενων ετών",
         otd,
-        { badge: "Σαν Σήμερα" }
+        { badge: "Σαν Σήμερα" },
+        {}
       ));
     }
   }
 
-  function makeShelf(title, subtitle, items, cardOpts) {
+  function makeCarouselShelf(title, subtitle, items, cardOpts, shelfOpts) {
+    shelfOpts = shelfOpts || {};
     var sec = document.createElement("div");
     sec.className = "omilies-shelf";
 
     var header = document.createElement("div");
     header.className = "omilies-shelf-header";
-    header.innerHTML =
+
+    var hGroup = document.createElement("div");
+    hGroup.className = "omilies-shelf-heading-group";
+    hGroup.innerHTML =
       '<h2 class="omilies-shelf-title">' + escapeHtml(title) + "</h2>" +
       '<span class="omilies-shelf-sub">' + escapeHtml(subtitle) + "</span>";
+    header.appendChild(hGroup);
 
-    var grid = document.createElement("div");
-    grid.className = "omilies-grid";
+    var actions = document.createElement("div");
+    actions.className = "omilies-shelf-actions";
+
+    if (shelfOpts.allLabel && shelfOpts.onAllClick) {
+      var allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "omilies-shelf-all-btn";
+      allBtn.textContent = shelfOpts.allLabel;
+      allBtn.addEventListener("click", shelfOpts.onAllClick);
+      actions.appendChild(allBtn);
+    }
+
+    var track = document.createElement("div");
+    track.className = "omilies-carousel";
     items.forEach(function (t) {
-      grid.appendChild(buildCard(t, cardOpts));
+      track.appendChild(buildCard(t, cardOpts));
     });
 
+    if (items.length > 4) {
+      var nav = document.createElement("div");
+      nav.className = "omilies-carousel-nav";
+
+      var prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "omilies-carousel-btn";
+      prevBtn.setAttribute("aria-label", "Προηγούμενες");
+      prevBtn.innerHTML = "&lsaquo;";
+
+      var nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "omilies-carousel-btn";
+      nextBtn.setAttribute("aria-label", "Επόμενες");
+      nextBtn.innerHTML = "&rsaquo;";
+
+      function syncButtons() {
+        prevBtn.disabled = track.scrollLeft <= 4;
+        nextBtn.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      }
+
+      prevBtn.addEventListener("click", function () {
+        track.scrollBy({ left: -Math.max(track.clientWidth * 0.85, 300), behavior: "smooth" });
+      });
+      nextBtn.addEventListener("click", function () {
+        track.scrollBy({ left: Math.max(track.clientWidth * 0.85, 300), behavior: "smooth" });
+      });
+      track.addEventListener("scroll", syncButtons, { passive: true });
+      setTimeout(syncButtons, 60);
+
+      nav.appendChild(prevBtn);
+      nav.appendChild(nextBtn);
+      actions.appendChild(nav);
+    }
+
+    if (actions.childNodes.length) {
+      header.appendChild(actions);
+    }
+
     sec.appendChild(header);
-    sec.appendChild(grid);
+    sec.appendChild(track);
     return sec;
   }
 
@@ -255,9 +313,13 @@
     var sel = document.getElementById("omilies-year-select");
     if (!sel) return;
 
-    // Collect only years that actually exist in visible talks
+    // Collect only years that actually exist in visible talks + featured count
     var yearCounts = {};
+    var featuredCount = 0;
     allTalks.forEach(function (t) {
+      if (t.featured && t.status === "available" && t.video_url) {
+        featuredCount++;
+      }
       if (t.year) {
         yearCounts[t.year] = (yearCounts[t.year] || 0) + 1;
       }
@@ -273,6 +335,13 @@
     allOpt.textContent = "Όλα τα έτη (" + allTalks.length + ")";
     sel.appendChild(allOpt);
 
+    if (featuredCount > 0) {
+      var featOpt = document.createElement("option");
+      featOpt.value = "featured";
+      featOpt.textContent = "★ Διαχρονικές (" + featuredCount + ")";
+      sel.appendChild(featOpt);
+    }
+
     years.forEach(function (y) {
       var opt = document.createElement("option");
       opt.value = String(y);
@@ -287,7 +356,9 @@
   function getFilteredTalks() {
     var q = normalizeGreek(state.query);
     return allTalks.filter(function (t) {
-      if (state.year !== "all" && String(t.year || "") !== state.year) {
+      if (state.year === "featured") {
+        if (!(t.featured && t.status === "available" && t.video_url)) return false;
+      } else if (state.year !== "all" && String(t.year || "") !== state.year) {
         return false;
       }
       if (q && t._search.indexOf(q) === -1) {
@@ -308,7 +379,9 @@
     var visible = filtered.slice(0, state.shown);
 
     if (headingEl) {
-      if (state.query || state.year !== "all") {
+      if (state.year === "featured" && !state.query) {
+        headingEl.textContent = "Διαχρονικές Ομιλίες (" + filtered.length + ")";
+      } else if (state.query || state.year !== "all") {
         headingEl.textContent = "Αποτελέσματα (" + filtered.length + ")";
       } else {
         headingEl.textContent = "Όλες οι Ομιλίες (" + filtered.length + ")";

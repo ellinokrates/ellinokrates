@@ -219,9 +219,9 @@
       "legacy_url": "",
       "title": "Σπυρίδων Σταυρόπουλος - Ανδρέας Πετρόπουλος , συνέντευξη από τον Γεώργιο Καραμαδούκη",
       "presenter": "Ανδρέας Πετρόπουλος",
-      "date": "2026-06-30",
-      "year": 2026,
-      "date_display": "30/06/2026",
+      "date": "2025-08-18",
+      "year": 2025,
+      "date_display": "18/08/2025",
       "description_html": "<p>Συνέντευξη που πραγματοποιήθηκε από τον Γεώργιο Καραμαδούκη στις 10 Αυγούστου 2025 σε δύο ιστορικά στελέχη του Ελληνικού Εθνικισμού, τους Ελληνοκράτες, Σπύρο Σταυρόπουλο (έναν από τους ιδρυτές του κόμματος της 4ης Αυγούστου) και Ανδρέα Πετρόπουλο (που μετείχε στο κόμμα της 4ης Αυγούστου και υπήρξε συνιδρυτής με τον Σπύρο Σταυρόπουλο του Ελληνορθόδοξου Εθνικολαϊκού Επαναστατικού Κόμματος - ΕΕΛΕΚ και αργότερα του εθνικιστικού φορέως της Λαϊκής Κινήσεως Πολιτών.</p>",
       "description_text": "Συνέντευξη που πραγματοποιήθηκε από τον Γεώργιο Καραμαδούκη στις 10 Αυγούστου 2025 σε δύο ιστορικά στελέχη του Ελληνικού Εθνικισμού, τους Ελληνοκράτες, Σπύρο Σταυρόπουλο (έναν από τους ιδρυτές του κόμματος της 4ης Αυγούστου) και Ανδρέα Πετρόπουλο (που μετείχε στο κόμμα της 4ης Αυγούστου και υπήρξε συνιδρυτής με τον Σπύρο Σταυρόπουλο του Ελληνορθόδοξου Εθνικολαϊκού Επαναστατικού Κόμματος - ΕΕΛΕΚ και αργότερα του εθνικιστικού φορέως της Λαϊκής Κινήσεως Πολιτών.",
       "status": "available",
@@ -230,8 +230,9 @@
       "thumb_url": "https://videos.lakip.eu/thumbs/lakip-omilia-2026-06-30-spyridon-stayropoylos-andreas-petropoylos-synenteyxi-a.jpg",
       "duration_sec": 6432,
       "duration_text": "1:47:12",
-      "featured": false,
-      "hidden": false
+      "featured": true,
+      "hidden": false,
+      "promote_as_new": false
     },
     {
       "id": "lakip-omilia-2026-06-30-politiki-parakroysis-en-elladi",
@@ -781,7 +782,8 @@
       "duration_sec": 6596,
       "duration_text": "1:49:56",
       "featured": true,
-      "hidden": false
+      "hidden": false,
+      "promote_as_new": false
     },
     {
       "id": "lakip-omilia-018-ellas-kentro-synwmosias-14-12-2024",
@@ -1110,7 +1112,7 @@
       "thumb_url": "https://videos.lakip.eu/thumbs/lakip-drasi-04-i-laiki-kinisis-politon-tima-ton-iroa-stayro-l.jpg",
       "duration_sec": 3438,
       "duration_text": "57:18",
-      "featured": false,
+      "featured": true,
       "hidden": false
     },
     {
@@ -1801,7 +1803,7 @@
       "sort_order": 82,
       "page_url": "omilies/lakip-omilia-063-ta-aitia-kathe-tragodias-poy-episymvainei-ston-e.html",
       "legacy_url": "page150.html",
-      "title": "Tα αίτια κάθε τραγωδίας που επισυμβαίνει στον Ελλαδικό χώρο, υπό εθνικιστικό πρίσμα.",
+      "title": "Οι τρεις σταθμοί μεταβολής στον ψυχισμό του Έλληνα (Tα αίτια κάθε τραγωδίας που επισυμβαίνει στον Ελλαδικό χώρο, υπό εθνικιστικό πρίσμα).",
       "presenter": "Ανδρέας Πετρόπουλος",
       "date": "",
       "year": null,
@@ -1815,7 +1817,8 @@
       "duration_sec": 2654,
       "duration_text": "44:14",
       "featured": true,
-      "hidden": false
+      "hidden": false,
+      "promote_as_new": false
     },
     {
       "id": "lakip-omilia-064-ta-gegonota-trechoyn-gorga-o-ethnikismos-tha-mei",
@@ -2936,7 +2939,7 @@
       "thumb_url": "https://videos.lakip.eu/thumbs/lakip-omilia-114-andreas-petropoylos-konstantinos-pleyris.jpg",
       "duration_sec": 4287,
       "duration_text": "1:11:27",
-      "featured": false,
+      "featured": true,
       "hidden": false
     },
     {
@@ -13712,7 +13715,7 @@
       "thumb_url": "https://videos.lakip.eu/thumbs/lakip-omilia-1998-o-kommoynismos-stin-ellada-andreas-petropoylos-1998.jpg",
       "duration_sec": 5342,
       "duration_text": "1:29:02",
-      "featured": false,
+      "featured": true,
       "hidden": false
     }
   ]
